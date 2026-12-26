@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>SR Bazaar | Online Marketplace</title>
+<style>
+:root{--ink:#111827;--muted:#667085;--line:#e8ebf0;--bg:#f5f7fb;--brand:#f5a623;--brand2:#ffbd4a;--green:#138a54;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+.top{background:#111827;color:#dce2ec;font-size:12px;padding:8px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #1018280d}
+.nav{max-width:1180px;margin:auto;padding:15px 20px;display:flex;align-items:center;gap:20px}
+.logo{font-weight:950;font-size:27px;letter-spacing:-1.5px;white-space:nowrap}.logo b{color:#f0a11b}.logo small{display:block;font-size:9px;letter-spacing:2.5px;color:#687386;margin-top:-5px}
+.search{flex:1;display:flex;border:1px solid #dce1e8;border-radius:10px;overflow:hidden;background:#f9fafb}
+.search input{border:0;outline:0;background:transparent;padding:12px 14px;min-width:0;flex:1}.search button{border:0;background:var(--brand);padding:0 18px;font-weight:800}
+.nav-actions{display:flex;gap:8px}.pill{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 12px;font-weight:700;white-space:nowrap}
+.hero{max-width:1180px;margin:22px auto 18px;padding:0 20px}.hero-inner{background:linear-gradient(115deg,#111827 0%,#202d45 68%,#3d4c61 100%);border-radius:18px;min-height:270px;padding:38px 42px;color:#fff;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative}
+.hero-inner:after{content:"SR";position:absolute;right:8%;font-size:210px;font-weight:1000;color:#ffffff0b;letter-spacing:-18px}
+.hero-copy{max-width:560px;position:relative;z-index:1}.eyebrow{color:#ffc45e;font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:12px 0}.hero p{color:#d3dae5;line-height:1.7;margin:0 0 22px}.cta{background:var(--brand);border:0;border-radius:9px;padding:12px 19px;font-weight:900;color:#171717}.hero-tag{position:relative;z-index:1;border:1px solid #ffffff35;background:#ffffff12;border-radius:18px;padding:20px 24px;text-align:center;backdrop-filter:blur(5px)}.hero-tag strong{font-size:34px;display:block}.hero-tag span{font-size:11px;color:#e5eaf1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}.section-head{display:flex;align-items:end;justify-content:space-between;margin:28px 0 14px}.section-head h2{font-size:21px;margin:0}.section-head span{font-size:12px;color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.cat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 8px;text-align:center;transition:.2s}.cat:hover{transform:translateY(-3px);box-shadow:0 8px 20px #10182810}.cat .emoji{font-size:27px;display:block;margin-bottom:7px}.cat b{font-size:13px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:25px 0 13px}.toolbar h2{font-size:21px;margin:0}.toolbar select{border:1px solid var(--line);border-radius:8px;background:white;padding:9px;color:#475467}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.product{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:.2s}.product:hover{transform:translateY(-3px);box-shadow:0 9px 22px #10182812}.product-img{height:155px;background:linear-gradient(135deg,#f0f2f5,#e3e8ef);display:grid;place-items:center;font-size:54px;position:relative}.tag{position:absolute;left:10px;top:10px;background:#fff0d6;color:#925900;padding:4px 8px;border-radius:5px;font-size:10px;font-weight:800}.pbody{padding:12px}.pname{font-size:14px;font-weight:700;min-height:42px}.price{font-weight:900;color:#dc8500;font-size:17px;margin:7px 0}.old{font-size:11px;color:#98a2b3;text-decoration:line-through;margin-left:5px}.meta{font-size:11px;color:#7b8493}.add{width:100%;margin-top:11px;border:1px solid #f0b13f;background:#fff9ed;border-radius:7px;padding:9px;font-weight:800;color:#8a5a08}.add:hover{background:#ffedc8}
+.banners{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}.banner{padding:22px;border-radius:13px;background:#eaf3ff}.banner:nth-child(2){background:#fff1df}.banner h3{margin:0 0 6px}.banner p{margin:0;color:#667085;font-size:13px}
+.seller{background:#111827;color:#fff;border-radius:15px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:20px;margin:26px 0}.seller h2{margin:0 0 7px}.seller p{margin:0;color:#c4ccd8;font-size:13px;line-height:1.6}.seller button{border:0;border-radius:8px;background:var(--brand);font-weight:900;padding:12px 16px;white-space:nowrap}
+footer{margin-top:35px;background:#111827;color:#d6dce5;padding:30px 20px}.foot{max-width:1180px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}.foot p,.foot li{font-size:12px;color:#aeb8c7;line-height:1.8}.foot ul{list-style:none;padding:0;margin:8px 0}.foot h4{margin:0 0 8px;color:white}.copyright{max-width:1180px;margin:20px auto 0;border-top:1px solid #344054;padding-top:15px;font-size:11px;color:#98a2b3}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#172033;color:white;padding:12px 18px;border-radius:9px;box-shadow:0 8px 25px #0003;display:none;z-index:10;font-size:13px}
+.cart-count{background:#f5a623;border-radius:20px;padding:1px 6px;margin-left:4px}
+@media(max-width:760px){.nav{flex-wrap:wrap;gap:11px;padding:12px 15px}.logo{font-size:24px}.search{order:3;flex-basis:100%}.nav-actions{margin-left:auto}.pill{padding:8px 9px;font-size:12px}.hero{padding:0 14px;margin-top:14px}.hero-inner{padding:27px 22px;min-height:245px}.hero-tag{display:none}.wrap{padding:0 14px}.categories{grid-template-columns:repeat(3,1fr);gap:8px}.cat{padding:13px 5px}.products{grid-template-columns:repeat(2,1fr);gap:10px}.product-img{height:125px}.pname{font-size:12px}.banners{grid-template-columns:1fr}.seller{align-items:flex-start;flex-direction:column}.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="top"><span>বাংলাদেশজুড়ে অনলাইন কেনাকাটার নতুন ঠিকানা</span><span>সাহায্য: support@srbazaar.com</span></div>
+<header><div class="nav">
+<a class="logo" href="#"><b>SR</b> BAZAAR<small>ONLINE MARKETPLACE</small></a>
+<form class="search" id="searchForm"><input id="searchInput" placeholder="আপনি কী খুঁজছেন?" aria-label="পণ্য খুঁজুন"><button>খুঁজুন</button></form>
+<div class="nav-actions"><button class="pill" onclick="showToast('অ্যাকাউন্ট সুবিধা শিগগিরই চালু হবে')">আমার অ্যাকাউন্ট</button><button class="pill" onclick="showCart()">কার্ট <span class="cart-count" id="cartCount">0</span></button></div>
+</div></header>
+<section class="hero"><div class="hero-inner"><div class="hero-copy"><div class="eyebrow">WELCOME TO SR BAZAAR</div><h1>কেনাকাটা হোক সহজ,<br>এক জায়গায় সবকিছু</h1><p>ফ্যাশন থেকে প্রযুক্তি—আপনার পছন্দের পণ্য খুঁজে নিন SR Bazaar-এ।</p><button class="cta" onclick="document.getElementById('productsTitle').scrollIntoView({behavior:'smooth'})">এখনই কেনাকাটা করুন →</button></div><div class="hero-tag"><strong>SR</strong><span>ONE PLATFORM<br>ENDLESS CHOICES</span></div></div></section>
+<main class="wrap">
+<div class="section-head"><h2>ক্যাটাগরি অনুযায়ী কেনাকাটা</h2><span>আপনার পছন্দ বেছে নিন</span></div>
+<div class="categories">
+<a class="cat" href="#products" onclick="filterCat('Fashion')"><span class="emoji">👕</span><b>ফ্যাশন</b></a>
+<a class="cat" href="#products" onclick="filterCat('Electronics')"><span class="emoji">🎧</span><b>ইলেকট্রনিক্স</b></a>
+<a class="cat" href="#products" onclick="filterCat('Home')"><span class="emoji">🏠</span><b>হোম ও লিভিং</b></a>
+<a class="cat" href="#products" onclick="filterCat('Beauty')"><span class="emoji">🧴</span><b>বিউটি</b></a>
+<a class="cat" href="#products" onclick="filterCat('Books')"><span class="emoji">📚</span><b>বই ও স্টেশনারি</b></a>
+<a class="cat" href="#products" onclick="filterCat('Sports')"><span class="emoji">⚽</span><b>স্পোর্টস</b></a>
+</div>
+<div class="toolbar" id="products"><h2 id="productsTitle">জনপ্রিয় পণ্য</h2><select id="sortSelect" onchange="sortProducts()"><option value="default">সাজান: ডিফল্ট</option><option value="low">দাম: কম থেকে বেশি</option><option value="high">দাম: বেশি থেকে কম</option></select></div>
+<div class="products" id="productGrid">
+<article class="product" data-cat="Fashion" data-price="650"><div class="product-img">👕<span class="tag">জনপ্রিয়</span></div><div class="pbody"><div class="pname">কটন ক্যাজুয়াল টি-শার্ট</div><div class="price">৳৬৫০</div><div class="meta">ফ্যাশন · Demo Product</div><button class="add" onclick="addCart('কটন ক্যাজুয়াল টি-শার্ট',650)">কার্টে যোগ করুন</button></div></article>
+<article class="product" data-cat="Electronics" data-price="1250"><div class="product-img">🎧</div><div class="pbody"><div class="pname">ওয়্যারলেস হেডফোন</div><div class="price">৳১,২৫০</div><div class="meta">ইলেকট্রনিক্স · Demo Product</div><button class="add" onclick="addCart('ওয়্যারলেস হেডফোন',1250)">কার্টে যোগ করুন</button></div></article>
+<article class="product" data-cat="Home" data-price="890"><div class="product-img">💡</div><div class="pbody"><div class="pname">ডেকোরেটিভ LED লাইট</div><div class="price">৳৮৯০</div><div class="meta">হোম ও লিভিং · Demo Product</div><button class="add" onclick="addCart('ডেকোরেটিভ LED লাইট',890)">কার্টে যোগ করুন</button></div></article>
+<article class="product" data-cat="Beauty" data-price="480"><div class="product-img">🧴</div><div class="pbody"><div class="pname">স্কিন কেয়ার সেট</div><div class="price">৳৪৮০</div><div class="meta">বিউটি · Demo Product</div><button class="add" onclick="addCart('স্কিন কেয়ার সেট',480)">কার্টে যোগ করুন</button></div></article>
+<article class="product" data-cat="Books" data-price="320"><div class="product-img">📚</div><div class="pbody"><div class="pname">নোটবুক ও স্টেশনারি সেট</div><div class="price">৳৩২০</div><div class="meta">বই ও স্টেশনারি · Demo Product</div><button class="add" onclick="addCart('নোটবুক ও স্টেশনারি সেট',320)">কার্টে যোগ করুন</button></div></article>
+<article class="product" data-cat="Sports" data-price="950"><div class="product-img">⚽</div><div class="pbody"><div class="pname">ফুটবল ট্রেনিং বল</div><div class="price">৳৯৫০</div><div class="meta">স্পোর্টস · Demo Product</div><button class="add" onclick="addCart('ফুটবল ট্রেনিং বল',950)">কার্টে যোগ করুন</button></div></article>
+<article class="product" data-cat="Electronics" data-price="1850"><div class="product-img">⌚</div><div class="pbody"><div class="pname">স্মার্ট ওয়াচ</div><div class="price">৳১,৮৫০</div><div class="meta">ইলেকট্রনিক্স · Demo Product</div><button class="add" onclick="addCart('স্মার্ট ওয়াচ',1850)">কার্টে যোগ করুন</button></div></article>
+<article class="product" data-cat="Home" data-price="1150"><div class="product-img">☕</div><div class="pbody"><div class="pname">সিরামিক কাপ সেট</div><div class="price">৳১,১৫০</div><div class="meta">হোম ও লিভিং · Demo Product</div><button class="add" onclick="addCart('সিরামিক কাপ সেট',1150)">কার্টে যোগ করুন</button></div></article>
+</div>
+<div class="banners"><div class="banner"><h3>বিক্রেতা হিসেবে যোগ দিন</h3><p>আপনার পণ্য SR Bazaar-এ তুলে নতুন ক্রেতার কাছে পৌঁছান।</p></div><div class="banner"><h3>নিরাপদ কেনাকাটার অভিজ্ঞতা</h3><p>স্বচ্ছ পণ্যের তথ্য ও পরিষ্কার অর্ডার নীতিমালা—আমাদের অঙ্গীকার।</p></div></div>
+<div class="seller"><div><h2>আপনি কি বিক্রেতা?</h2><p>SR Bazaar-এ আপনার অনলাইন দোকান শুরু করুন।<br>বিক্রেতা নিবন্ধন ও যাচাইয়ের জন্য আমাদের সঙ্গে যোগাযোগ করুন।</p></div><button onclick="showToast('Seller registration এখনো Demo — লঞ্চের আগে চালু হবে')">বিক্রেতা হতে চাই →</button></div>
+</main>
+<footer><div class="foot"><div><a class="logo" href="#" style="color:white"><b>SR</b> BAZAAR<small style="color:#aeb8c7">ONLINE MARKETPLACE</small></a><p>SR Bazaar একটি নতুন অনলাইন মার্কেটপ্লেস উদ্যোগ। ক্রেতা ও বিক্রেতাকে একটি প্ল্যাটফর্মে যুক্ত করাই আমাদের লক্ষ্য।</p></div><div><h4>গুরুত্বপূর্ণ লিংক</h4><ul><li><a href="#">আমাদের সম্পর্কে</a></li><li><a href="#">যোগাযোগ</a></li><li><a href="#">বিক্রেতা নিবন্ধন</a></li></ul></div><div><h4>সহায়তা</h4><ul><li><a href="#">ডেলিভারি নীতি</a></li><li><a href="#">রিটার্ন ও রিফান্ড</a></li><li><a href="#">গোপনীয়তা নীতি</a></li></ul></div></div><div class="copyright">© 2026 SR Bazaar. All rights reserved. · Demo website — sample products and prices only.</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+let cart=[];
+function showToast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function addCart(name,price){cart.push({name,price});document.getElementById('cartCount').textContent=cart.length;showToast(name+' কার্টে যোগ হয়েছে')}
+function showCart(){if(!cart.length){showToast('আপনার কার্ট এখনো খালি');return}let total=cart.reduce((s,p)=>s+p.price,0);alert('আপনার কার্ট:\\n'+cart.map(p=>p.name+' — ৳'+p.price).join('\\n')+'\\n\\nমোট: ৳'+total+'\\n\\nএটি Demo Cart; Checkout এখনো চালু হয়নি।')}
+function filterCat(cat){document.querySelectorAll('.product').forEach(p=>p.style.display=p.dataset.cat===cat?'':'none');document.getElementById('productsTitle').textContent='ক্যাটাগরি: '+cat}
+function sortProducts(){let grid=document.getElementById('productGrid'),items=[...grid.children],v=document.getElementById('sortSelect').value;items.sort((a,b)=>v==='low'?+a.dataset.price- +b.dataset.price:v==='high'?+b.dataset.price- +a.dataset.price:0);items.forEach(i=>grid.appendChild(i))}
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();let q=document.getElementById('searchInput').value.trim().toLowerCase();let count=0;document.querySelectorAll('.product').forEach(p=>{let ok=p.querySelector('.pname').textContent.toLowerCase().includes(q)||p.dataset.cat.toLowerCase().includes(q);p.style.display=ok?'':'none';if(ok)count++});document.getElementById('productsTitle').textContent='সার্চ ফলাফল ('+count+')';document.getElementById('products').scrollIntoView({behavior:'smooth'})});
+</script>
+</body></html>
